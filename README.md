@@ -13,6 +13,9 @@
   <a href="https://github.com/TuffBlud67-source/mpvX/actions/workflows/build.yml">
     <img src="https://img.shields.io/github/actions/workflow/status/TuffBlud67-source/mpvX/build.yml?style=for-the-badge&label=BUILD&color=10B981&labelColor=0F172A" alt="Build Status" />
   </a>
+  <a href="https://mpvx.vercel.app/">
+    <img src="https://img.shields.io/badge/WEBSITE-MPVX.VERCEL.APP-8B5CF6?style=for-the-badge&labelColor=0F172A" alt="Website" />
+  </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/LICENSE-APACHE%202.0-3B82F6?style=for-the-badge&labelColor=0F172A" alt="Apache 2.0 License" />
   </a>
@@ -27,6 +30,8 @@
 </p>
 
 <p>
+  <a href="https://mpvx.vercel.app/">Website</a>
+  &nbsp;·&nbsp;
   <a href="#-showcase">Showcase</a>
   &nbsp;·&nbsp;
   <a href="#-features">Features</a>
