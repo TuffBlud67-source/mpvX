@@ -222,7 +222,7 @@ object AboutScreen : Screen {
                     context.startActivity(
                       Intent(
                         Intent.ACTION_VIEW,
-                        "https://github.com/noob76379-source".toUri(),
+                        "https://github.com/TuffBlud67-source".toUri(),
                       ),
                     )
                   },

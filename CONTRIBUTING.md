@@ -125,7 +125,7 @@ pip install droidlate
 #### 2. Prepare the Repository
 Ensure you have cloned the latest code for mpvX:
 ```bash
-git clone https://github.com/noob76379-source/mpvX-player.git
+git clone https://github.com/TuffBlud67-source/mpvX-player.git
 cd mpvX
 ```
 

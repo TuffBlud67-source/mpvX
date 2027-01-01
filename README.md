@@ -7,11 +7,11 @@
 **Cinema-grade Android video playback, powered by `libmpv` and crafted with Jetpack Compose.**
 
 <p>
-  <a href="https://github.com/noob76379-source/mpvX-player/releases/latest">
-    <img src="https://img.shields.io/github/v/release/noob76379-source/mpvX-player?style=for-the-badge&label=RELEASE&color=6366F1&labelColor=0F172A" alt="Latest Release" />
+  <a href="https://github.com/TuffBlud67-source/mpvX-player/releases/latest">
+    <img src="https://img.shields.io/github/v/release/TuffBlud67-source/mpvX-player?style=for-the-badge&label=RELEASE&color=6366F1&labelColor=0F172A" alt="Latest Release" />
   </a>
-  <a href="https://github.com/noob76379-source/mpvX-player/actions/workflows/build.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/noob76379-source/mpvX-player/build.yml?style=for-the-badge&label=BUILD&color=10B981&labelColor=0F172A" alt="Build Status" />
+  <a href="https://github.com/TuffBlud67-source/mpvX-player/actions/workflows/build.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/TuffBlud67-source/mpvX-player/build.yml?style=for-the-badge&label=BUILD&color=10B981&labelColor=0F172A" alt="Build Status" />
   </a>
   <a href="LICENSE">
     <img src="https://img.shields.io/badge/LICENSE-APACHE%202.0-3B82F6?style=for-the-badge&labelColor=0F172A" alt="Apache 2.0 License" />
@@ -174,11 +174,11 @@ Most mobile players either sacrifice decoding power for a pretty interface, or b
 
 <div align="center">
 
-<a href="https://github.com/noob76379-source/mpvX-player/releases/latest">
+<a href="https://github.com/TuffBlud67-source/mpvX-player/releases/latest">
   <img src="https://img.shields.io/badge/DOWNLOAD-LATEST%20APK-6366F1?style=for-the-badge&logo=github&logoColor=white" alt="Download latest mpvX APK" />
 </a>
 &nbsp;&nbsp;
-<a href="https://github.com/noob76379-source/mpvX-player/releases">
+<a href="https://github.com/TuffBlud67-source/mpvX-player/releases">
   <img src="https://img.shields.io/badge/VIEW%20ALL-RELEASES-1E293B?style=for-the-badge&logo=github&logoColor=white" alt="All releases" />
 </a>
 
@@ -221,7 +221,7 @@ Most mobile players either sacrifice decoding power for a pretty interface, or b
 ### Steps
 
 ```bash
-git clone https://github.com/noob76379-source/mpvX-player.git
+git clone https://github.com/TuffBlud67-source/mpvX-player.git
 cd mpvX-player
 
 # Build debug APK

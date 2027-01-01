@@ -18,7 +18,7 @@ export interface GitHubContributor {
   public_repos?: number;
 }
 
-const REPO_OWNER = "noob76379-source";
+const REPO_OWNER = "TuffBlud67-source";
 const REPO_NAME = "mpvX-player";
 const GITHUB_API_URL = "https://api.github.com";
 

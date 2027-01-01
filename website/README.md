@@ -3,9 +3,9 @@
 
 **The Most Powerful, Material3-Powered Video Experience for Android**
 
-[![GitHub release](https://img.shields.io/github/v/release/noob76379-source/mpvX-player?style=for-the-badge&logo=github&color=7C3AED)](https://github.com/noob76379-source/mpvX-player/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/noob76379-source/mpvX-player/total?style=for-the-badge&logo=github&color=3B82F6)](https://github.com/noob76379-source/mpvX-player/releases/latest)
-[![Stars](https://img.shields.io/github/stars/noob76379-source/mpvX-player?style=for-the-badge&logo=github&color=F59E0B)](https://github.com/noob76379-source/mpvX-player/stargazers)
+[![GitHub release](https://img.shields.io/github/v/release/TuffBlud67-source/mpvX-player?style=for-the-badge&logo=github&color=7C3AED)](https://github.com/TuffBlud67-source/mpvX-player/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/TuffBlud67-source/mpvX-player/total?style=for-the-badge&logo=github&color=3B82F6)](https://github.com/TuffBlud67-source/mpvX-player/releases/latest)
+[![Stars](https://img.shields.io/github/stars/TuffBlud67-source/mpvX-player?style=for-the-badge&logo=github&color=F59E0B)](https://github.com/TuffBlud67-source/mpvX-player/stargazers)
 [![License](https://img.shields.io/badge/License-Apache%202.0-green?style=for-the-badge)](LICENSE)
 
 </div>
@@ -20,13 +20,13 @@ Get the latest stable release directly from GitHub or the IzzyOnDroid repository
 
 | Source              | Link                                                                                                                                                              |
 | :------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **GitHub Releases** | [![Download](https://img.shields.io/badge/Download-Latest%20APK-7C3AED?style=flat-square&logo=github)](https://github.com/noob76379-source/mpvX-player/releases/latest) |
+| **GitHub Releases** | [![Download](https://img.shields.io/badge/Download-Latest%20APK-7C3AED?style=flat-square&logo=github)](https://github.com/TuffBlud67-source/mpvX-player/releases/latest) |
 | **IzzyOnDroid**     | [![IzzyOnDroid](https://img.shields.io/badge/Get%20it%20on-IzzyOnDroid-blue?style=flat-square)](https://apt.izzysoft.de/packages/xyz.mpv.X)       |
 
 ### Preview Builds
 
 Want to try the cutting-edge features? Download the preview builds (Testing only).
-[![Preview](https://img.shields.io/badge/Download-Preview%20Builds-red?style=for-the-badge)](https://noob76379-source.github.io/mpvX-player/)
+[![Preview](https://img.shields.io/badge/Download-Preview%20Builds-red?style=for-the-badge)](https://TuffBlud67-source.github.io/mpvX-player/)
 
 ---
 
