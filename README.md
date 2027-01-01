@@ -85,7 +85,7 @@ Most mobile players either sacrifice decoding power for a pretty interface, or b
   &nbsp;
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/chapters.png" width="46%" alt="mpvX chapters sheet" />
   <br />
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/framenavigation.png" width="46%" alt="mpvX frame navigation" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/frame-navigation.png" width="46%" alt="mpvX frame navigation" />
   &nbsp;
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/moresheet.png" width="46%" alt="mpvX more controls sheet" />
   <br />
