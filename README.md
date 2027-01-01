@@ -47,6 +47,8 @@
 Most mobile players either sacrifice decoding power for a pretty interface, or bury great playback engines under clunky menus. **mpvX** pairs the precision of **`libmpv`** with a fluid **Material 3 / Jetpack Compose** UI—built for smooth playback, full subtitle fidelity, and effortless local & network browsing.
 
 > **Sharp rendering. Zero clutter. Built for long viewing sessions.**
+>
+> **Current focus:** Stability improvements, bug fixes, and performance optimizations for smooth, reliable everyday playback.
 
 ---
 
