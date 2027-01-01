@@ -40,10 +40,6 @@
   <a href="#-license">License</a>
 </p>
 
-<br />
-
-<img src="fastlane/metadata/android/en-US/images/featureGraphic.png" width="100%" alt="mpvX feature banner" />
-
 </div>
 
 ---

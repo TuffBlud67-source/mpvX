@@ -1,5 +1,6 @@
 <div align="center">
-  <img src="public/featureGraphic.png" width="100%" alt="mpvX Banner" />
+
+# mpvX
 
 **The Most Powerful, Material3-Powered Video Experience for Android**
 
