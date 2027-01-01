@@ -1,5 +1,8 @@
 name: CI/CD Build
 
+permissions:
+  contents: write
+
 on:
   push:
     branches:
@@ -115,6 +118,34 @@ jobs:
         with:
           name: mpvX-x86_64-release-signed-${{ env.SHORT_SHA }}
           path: app/build/outputs/apk/release/app-x86_64-release-signed.apk
+
+      - name: Build installable debug APKs (fallback when no keystore secret is set)
+        if: steps.signing_check.outputs.has_keystore == 'false'
+        run: ./gradlew assembleDebug
+
+      - name: Upload debug APKs (installable on device)
+        if: steps.signing_check.outputs.has_keystore == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mpvX-debug-apks-${{ env.SHORT_SHA }}
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Publish debug APKs to GitHub Releases
+        if: steps.signing_check.outputs.has_keystore == 'false' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-build
+          name: mpvX Latest Build (${{ env.SHORT_SHA }})
+          body: |
+            Automated installable build from `main` (commit `${{ env.SHORT_SHA }}`).
+
+            - Package ID: `xyz.mpv.X.debug`
+            - Signed with the standard Android debug key (no custom keystore configured yet).
+            - Pick **`app-arm64-v8a-debug.apk`** for most modern Android phones, or **`app-universal-debug.apk`** if unsure.
+          files: app/build/outputs/apk/debug/*.apk
+          prerelease: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Cleanup keystore
         if: always()
