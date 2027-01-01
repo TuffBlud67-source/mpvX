@@ -37,7 +37,7 @@
   &nbsp;·&nbsp;
   <a href="#-build-from-source">Build</a>
   &nbsp;·&nbsp;
-  <a href="#-license--credits">License</a>
+  <a href="#-license">License</a>
 </p>
 
 <br />
@@ -246,11 +246,27 @@ Contributions, bug reports, and feature ideas are welcome! Please read **[CONTRI
 
 ---
 
-## 📜 License & Credits
+<details>
+<summary><strong>Attribution &amp; Licenses</strong></summary>
 
-Original **mpvX** code is licensed under the **[Apache License 2.0](LICENSE)**.
+mpvX acknowledges the open-source projects that have influenced, supported, or contributed to its development:
 
-This project builds on and credits the open-source Android media ecosystem—see **[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)** for full upstream attributions, source links, and license texts.
+- [mpvRex](https://github.com/sfsakhawat999/mpvRex) — Apache-2.0 — direct upstream project
+- [mpvEx](https://github.com/marlboro-advance/mpvEx) — Apache-2.0 — upstream project
+- [mpv-android](https://github.com/mpv-android/mpv-android) — MIT
+- [mpvKt](https://github.com/abdallahmehiz/mpvKt) — Apache-2.0
+- [Next Player](https://github.com/anilbeesetti/nextplayer) — GPL-3.0
+- [Gramophone](https://github.com/FoedusProgramme/Gramophone) — GPL-3.0
+
+See **[Third-Party Licenses &amp; Attribution](THIRD_PARTY_LICENSES.md)** for complete source and license information.
+
+</details>
+
+## 📜 License
+
+Original **mpvX** code is distributed under the **[Apache License 2.0](LICENSE)**, subject to the separate licenses and attribution requirements of third-party components.
+
+**Third-party software is not relicensed as mpvX.** Copyright notices and applicable license terms remain with their respective authors and contributors.
 
 <div align="center">
   <br />
