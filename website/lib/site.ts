@@ -20,11 +20,11 @@ export const siteConfig = {
     apple: "/apple-icon.png",
   },
   links: {
-    github: "https://github.com/TuffBlud67-source/mpvX-player",
-    releases: "https://github.com/TuffBlud67-source/mpvX-player/releases",
-    latestRelease: "https://github.com/TuffBlud67-source/mpvX-player/releases/latest",
+    github: "https://github.com/TuffBlud67-source/mpvX",
+    releases: "https://github.com/TuffBlud67-source/mpvX/releases",
+    latestRelease: "https://github.com/TuffBlud67-source/mpvX/releases/latest",
     izzyOnAndroid: "https://apt.izzysoft.de/packages/xyz.mpv.X",
-    contributors: "https://github.com/TuffBlud67-source/mpvX-player/graphs/contributors",
+    contributors: "https://github.com/TuffBlud67-source/mpvX/graphs/contributors",
   },
   author: {
     name: "sfsakhawat999",

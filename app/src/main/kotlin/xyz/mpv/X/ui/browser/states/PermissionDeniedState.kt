@@ -236,7 +236,7 @@ fun PermissionDeniedState(
   // Explanation Dialog
   if (showExplanationDialog) {
     val uriHandler = LocalUriHandler.current
-    val githubUrl = "https://github.com/TuffBlud67-source/mpvX-player"
+    val githubUrl = "https://github.com/TuffBlud67-source/mpvX"
 
     AlertDialog(
       onDismissRequest = { showExplanationDialog = false },

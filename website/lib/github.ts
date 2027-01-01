@@ -19,7 +19,7 @@ export interface GitHubContributor {
 }
 
 const REPO_OWNER = "TuffBlud67-source";
-const REPO_NAME = "mpvX-player";
+const REPO_NAME = "mpvX";
 const GITHUB_API_URL = "https://api.github.com";
 
 export async function getRepositoryContributors(

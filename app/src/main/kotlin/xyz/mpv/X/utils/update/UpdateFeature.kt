@@ -134,7 +134,7 @@ class UpdateManager(
             return null
         }
         
-        val release = getLatestRelease("https://api.github.com/repos/TuffBlud67-source/mpvX-player/releases/latest")
+        val release = getLatestRelease("https://api.github.com/repos/TuffBlud67-source/mpvX/releases/latest")
         val currentVersion = BuildConfig.VERSION_NAME.substringBefore('-')
         val remoteVersion = release.tagName.removePrefix("v")
         val prefs = context.getSharedPreferences("mpvEx_prefs", Context.MODE_PRIVATE)
