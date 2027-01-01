@@ -53,61 +53,14 @@ fun SlideToUnlock(
   onDraggingChanged: (Boolean) -> Unit = {},
 ) {
   val coroutineScope = rememberCoroutineScope()
-  
-  val appearancePrefs = koinInject<AppearancePreferences>()
-  val enableGlass by appearancePrefs.enableGlassPlayerControls.collectAsState()
-
   var containerWidthPx by remember { mutableFloatStateOf(0f) }
   val sliderSize = 56.dp
 
   val offsetX = remember { Animatable(0f) }
   var isDragging by remember { mutableStateOf(false) }
-  
-  val containerModifier = if (enableGlass) {
-    Modifier.glassSurface(
-      shape = RoundedCornerShape(32.dp),
-      backgroundColor = Color.White.copy(alpha = 0.05f),
-      borderColor = Color.White.copy(alpha = 0.15f),
-      borderWidth = 1.dp,
-      outerShadowColor = Color.Black.copy(alpha = 0.00f),
-      outerShadowBlur = 0.dp,
-      outerShadowOffsetX = 0.dp,
-      outerShadowOffsetY = 0.dp,
-      innerHighlightColor = Color.White.copy(alpha = 0.35f),
-      innerHighlightBlur = 5.dp,
-      innerHighlightOffsetX = (-2).dp,
-      innerHighlightOffsetY = (-2).dp,
-      innerShadowColor = Color.Black.copy(alpha = 0.35f),
-      innerShadowBlur = 5.dp,
-      innerShadowOffsetX = 2.dp,
-      innerShadowOffsetY = 2.dp
-    )
-  } else {
-    Modifier.background(Color.Black.copy(alpha = 0.6f))
-  }
 
-  val sliderModifier = if (enableGlass) {
-    Modifier.glassSurface(
-      shape = CircleShape,
-      backgroundColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f),
-      borderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.35f),
-      borderWidth = 1.dp,
-      outerShadowColor = Color.Black.copy(alpha = 0.00f),
-      outerShadowBlur = 0.dp,
-      outerShadowOffsetX = 0.dp,
-      outerShadowOffsetY = 0.dp,
-      innerHighlightColor = Color.White.copy(alpha = 0.35f),
-      innerHighlightBlur = 5.dp,
-      innerHighlightOffsetX = (-2).dp,
-      innerHighlightOffsetY = (-2).dp,
-      innerShadowColor = Color.Black.copy(alpha = 0.35f),
-      innerShadowBlur = 5.dp,
-      innerShadowOffsetX = 2.dp,
-      innerShadowOffsetY = 2.dp
-    )
-  } else {
-    Modifier.background(MaterialTheme.colorScheme.primary)
-  }
+  val containerModifier = Modifier.background(Color.Black.copy(alpha = 0.6f))
+  val sliderModifier = Modifier.background(MaterialTheme.colorScheme.primary)
 
   Box(
     modifier = modifier

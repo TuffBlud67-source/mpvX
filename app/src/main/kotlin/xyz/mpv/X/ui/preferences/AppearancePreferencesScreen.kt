@@ -265,43 +265,6 @@ object AppearancePreferencesScreen : Screen {
 
                             PreferenceDivider()
 
-                            val enableGlassPlayerControls by preferences.enableGlassPlayerControls.collectAsState()
-                            SwitchPreference(
-                                value = enableGlassPlayerControls,
-                                onValueChange = { preferences.enableGlassPlayerControls.set(it) },
-                                title = {
-                                    Text(
-                                        text = stringResource(id = R.string.pref_appearance_enable_glass_player_controls_title),
-                                    )
-                                },
-                                summary = {
-                                    Text(
-                                        text = stringResource(id = R.string.pref_appearance_enable_glass_player_controls_summary),
-                                    )
-                                },
-                            )
-
-                            PreferenceDivider()
-
-                            val enableGlassSeekbarBackground by preferences.enableGlassSeekbarBackground.collectAsState()
-                            SwitchPreference(
-                                value = enableGlassSeekbarBackground,
-                                onValueChange = { preferences.enableGlassSeekbarBackground.set(it) },
-                                enabled = enableGlassPlayerControls,
-                                title = {
-                                    Text(
-                                        text = stringResource(id = R.string.pref_appearance_enable_glass_seekbar_title),
-                                    )
-                                },
-                                summary = {
-                                    Text(
-                                        text = stringResource(id = R.string.pref_appearance_enable_glass_seekbar_summary),
-                                    )
-                                },
-                            )
-
-                            PreferenceDivider()
-
                             val playerAlwaysDarkMode by preferences.playerAlwaysDarkMode.collectAsState()
                             SwitchPreference(
                                 value = playerAlwaysDarkMode,

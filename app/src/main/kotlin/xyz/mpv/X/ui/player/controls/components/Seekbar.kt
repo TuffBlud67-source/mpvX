@@ -111,9 +111,6 @@ fun SeekbarWithTimers(
   // Read Toggle for Bounce Animation from Preferences
   val appearancePrefs = koinInject<AppearancePreferences>()
   val enableBounceAnimation by appearancePrefs.enableBounceAnimation.collectAsState()
-  val enableGlassPlayerControls by appearancePrefs.enableGlassPlayerControls.collectAsState()
-  val enableGlassSeekbar by appearancePrefs.enableGlassSeekbarBackground.collectAsState()
-  val isGlassActive = enableGlassPlayerControls && enableGlassSeekbar
 
   // Determine if the seekbar should be actively squeezed
   val shouldSqueeze = isUserInteracting || isGestureSeeking
@@ -172,35 +169,8 @@ fun SeekbarWithTimers(
     }
   }
 
-  val rowModifier = if (isGlassActive) {
-    modifier
-      .height(54.dp)
-      .padding(horizontal = 16.dp)
-      .glassSurface(
-        shape = RoundedCornerShape(27.dp),
-        backgroundColor = Color.White.copy(alpha = 0.05f),
-        borderColor = Color.White.copy(alpha = 0.15f),
-        borderWidth = 1.dp,
-        outerShadowColor = Color.Black.copy(alpha = 0.00f),
-        outerShadowBlur = 0.dp,
-        outerShadowOffsetX = 0.dp,
-        outerShadowOffsetY = 0.dp,
-        innerHighlightColor = Color.White.copy(alpha = 0.35f),
-        innerHighlightBlur = 5.dp,
-        innerHighlightOffsetX = (-2).dp,
-        innerHighlightOffsetY = (-2).dp,
-        innerShadowColor = Color.Black.copy(alpha = 0.35f),
-        innerShadowBlur = 5.dp,
-        innerShadowOffsetX = 2.dp,
-        innerShadowOffsetY = 2.dp
-      )
-      .padding(horizontal = 14.dp)
-  } else {
-    modifier.height(48.dp)
-  }
-
   Row(
-    modifier = rowModifier,
+    modifier = modifier.height(48.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
   ) {
@@ -211,7 +181,7 @@ fun SeekbarWithTimers(
         clickEvent()
         positionTimerOnClick()
       },
-      modifier = if (isGlassActive) Modifier.wrapContentWidth() else Modifier.width(92.dp),
+      modifier = Modifier.width(92.dp),
     )
 
     // Seekbar
@@ -352,7 +322,7 @@ fun SeekbarWithTimers(
         clickEvent()
         durationTimerOnCLick()
       },
-      modifier = if (isGlassActive) Modifier.wrapContentWidth() else Modifier.width(92.dp),
+      modifier = Modifier.width(92.dp),
     )
   }
 }
@@ -895,23 +865,10 @@ fun StandardSeekbar(
             val disabledAlpha = 0.3f
             val bufferAlpha = 0.5f
 
-            val appearancePreferences = koinInject<AppearancePreferences>()
-            val enableGlassPlayerControls by appearancePreferences.enableGlassPlayerControls.collectAsState()
-            val enableGlassSeekbar by appearancePreferences.enableGlassSeekbarBackground.collectAsState()
-            val isGlassActive = enableGlassPlayerControls && enableGlassSeekbar
-            val outerRadiusDp = trackHeightDp / 2
-
-            val trackModifier = if (isGlassActive) {
-                Modifier.background(Color.White.copy(alpha = 0.15f), RoundedCornerShape(outerRadiusDp))
-            } else {
-                Modifier
-            }
-
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(trackHeightDp)
-                    .then(trackModifier)
             ) {
                 Canvas(
                     modifier = Modifier.fillMaxSize(),
@@ -1016,9 +973,7 @@ fun StandardSeekbar(
                      }
                      
                      // 1. Unplayed Background
-                     if (!isGlassActive) {
-                         drawRangeWithGaps(playedPx, size.width, allGaps, primaryColor.copy(alpha = disabledAlpha))
-                     }
+                     drawRangeWithGaps(playedPx, size.width, allGaps, primaryColor.copy(alpha = disabledAlpha))
                      
                      // 2. Buffer
                      if (showSeekbarReadAhead && readAheadPx > playedPx) {

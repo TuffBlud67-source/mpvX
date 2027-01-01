@@ -45,48 +45,17 @@ fun PlayerUpdate(
   modifier: Modifier = Modifier,
   content: @Composable () -> Unit = {},
 ) {
-  val appearancePreferences = koinInject<AppearancePreferences>()
-  val enableGlass by appearancePreferences.enableGlassPlayerControls.collectAsState()
-
-  // Keep the visual glass effect stable between content updates. The modifier is rebuilt only
-  // when the glass preference changes instead of being recreated for every update message.
-  val glassModifier = remember(enableGlass) {
-    if (enableGlass) {
-      Modifier.glassSurface(
-        shape = RoundedCornerShape(100.dp),
-        backgroundColor = Color.White.copy(alpha = 0.05f),
-        borderColor = Color.White.copy(alpha = 0.15f),
-        borderWidth = 1.dp,
-        outerShadowColor = Color.Black.copy(alpha = 0.00f),
-        outerShadowBlur = 0.dp,
-        outerShadowOffsetX = 0.dp,
-        outerShadowOffsetY = 0.dp,
-        innerHighlightColor = Color.White.copy(alpha = 0.35f),
-        innerHighlightBlur = 5.dp,
-        innerHighlightOffsetX = (-2).dp,
-        innerHighlightOffsetY = (-2).dp,
-        innerShadowColor = Color.Black.copy(alpha = 0.35f),
-        innerShadowBlur = 5.dp,
-        innerShadowOffsetX = 2.dp,
-        innerShadowOffsetY = 2.dp,
-      )
-    } else {
-      Modifier
-    }
-  }
-
   Surface(
     shape = RoundedCornerShape(100.dp),
-    color = if (enableGlass) Color.Transparent else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
+    color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f),
     contentColor = MaterialTheme.colorScheme.onSurface,
     tonalElevation = 0.dp,
     shadowElevation = 0.dp,
-    border = if (enableGlass) null else BorderStroke(
+    border = BorderStroke(
       1.dp,
       MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
     ),
     modifier = modifier
-      .then(glassModifier)
       // Player updates can change rapidly while seeking. Keep the size transition short so
       // consecutive updates do not leave long-running animations on the render thread.
       .animateContentSize(

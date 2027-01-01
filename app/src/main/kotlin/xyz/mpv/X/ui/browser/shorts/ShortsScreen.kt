@@ -121,7 +121,6 @@ import xyz.mpv.X.preferences.PlayerPreferences
 import xyz.mpv.X.ui.player.PlayerTutorialManager
 import xyz.mpv.X.preferences.preference.collectAsState
 import xyz.mpv.X.preferences.BrowserPreferences
-import xyz.mpv.X.ui.player.controls.components.glassSurface
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -1205,9 +1204,6 @@ private fun ActionButton(
     iconColor: Color = Color.White,
     onClick: () -> Unit
 ) {
-    val browserPreferences = koinInject<BrowserPreferences>()
-    val enableGlass by browserPreferences.enableGlassShortsControls.collectAsState()
-
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -1216,28 +1212,7 @@ private fun ActionButton(
         label = "scale"
     )
 
-    val buttonModifier = if (enableGlass) {
-        Modifier.glassSurface(
-            shape = RoundedCornerShape(50),
-            backgroundColor = Color.White.copy(alpha = 0.05f),
-            borderColor = Color.White.copy(alpha = 0.15f),
-            borderWidth = 1.dp,
-            outerShadowColor = Color.Black.copy(alpha = 0.00f),
-            outerShadowBlur = 0.dp,
-            outerShadowOffsetX = 0.dp,
-            outerShadowOffsetY = 0.dp,
-            innerHighlightColor = Color.White.copy(alpha = 0.35f),
-            innerHighlightBlur = 5.dp,
-            innerHighlightOffsetX = (-2).dp,
-            innerHighlightOffsetY = (-2).dp,
-            innerShadowColor = Color.Black.copy(alpha = 0.35f),
-            innerShadowBlur = 5.dp,
-            innerShadowOffsetX = 2.dp,
-            innerShadowOffsetY = 2.dp
-        )
-    } else {
-        Modifier.background(Color.White.copy(alpha = 0.15f), shape = RoundedCornerShape(50))
-    }
+    val buttonModifier = Modifier.background(Color.White.copy(alpha = 0.15f), shape = RoundedCornerShape(50))
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1280,31 +1255,7 @@ private fun ActionButton(
 
 @Composable
 private fun MetadataChip(text: String) {
-    val browserPreferences = koinInject<BrowserPreferences>()
-    val enableGlass by browserPreferences.enableGlassShortsControls.collectAsState()
-
-    val chipModifier = if (enableGlass) {
-        Modifier.glassSurface(
-            shape = RoundedCornerShape(6.dp),
-            backgroundColor = Color.White.copy(alpha = 0.05f),
-            borderColor = Color.White.copy(alpha = 0.15f),
-            borderWidth = 1.dp,
-            outerShadowColor = Color.Black.copy(alpha = 0.00f),
-            outerShadowBlur = 0.dp,
-            outerShadowOffsetX = 0.dp,
-            outerShadowOffsetY = 0.dp,
-            innerHighlightColor = Color.White.copy(alpha = 0.35f),
-            innerHighlightBlur = 5.dp,
-            innerHighlightOffsetX = (-2).dp,
-            innerHighlightOffsetY = (-2).dp,
-            innerShadowColor = Color.Black.copy(alpha = 0.35f),
-            innerShadowBlur = 5.dp,
-            innerShadowOffsetX = 2.dp,
-            innerShadowOffsetY = 2.dp
-        )
-    } else {
-        Modifier.background(Color.White.copy(alpha = 0.15f), shape = RoundedCornerShape(6.dp))
-    }
+    val chipModifier = Modifier.background(Color.White.copy(alpha = 0.15f), shape = RoundedCornerShape(6.dp))
 
     Box(
         modifier = Modifier

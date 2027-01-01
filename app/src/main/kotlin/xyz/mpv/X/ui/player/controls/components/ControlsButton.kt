@@ -47,7 +47,6 @@ fun ControlsButton(
   val interactionSource = remember { MutableInteractionSource() }
   val appearancePreferences = koinInject<AppearancePreferences>()
   val hideBackground by appearancePreferences.hidePlayerButtonsBackground.collectAsState()
-  val enableGlass by appearancePreferences.enableGlassPlayerControls.collectAsState()
 
   val clickEvent = LocalPlayerButtonsClickEvent.current
   val matchTheme by appearancePreferences.matchPlayerControlsToTheme.collectAsState()
@@ -59,7 +58,6 @@ fun ControlsButton(
   }
 
   val surfaceColor = when {
-    enableGlass && !hideBackground -> Color.Transparent
     hideBackground -> Color.Transparent
     matchTheme -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.65f)
     else -> MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.55f)
@@ -74,36 +72,9 @@ fun ControlsButton(
     else -> if (hideBackground) controlColor else MaterialTheme.colorScheme.onSurface
   }
 
-  val useGlass = enableGlass && !hideBackground
-  val glassModifier = remember(useGlass) {
-    if (useGlass) {
-      Modifier.glassSurface(
-        shape = CircleShape,
-        backgroundColor = Color.White.copy(alpha = 0.05f),
-        borderColor = Color.White.copy(alpha = 0.15f),
-        borderWidth = 1.dp,
-        outerShadowColor = Color.Black.copy(alpha = 0.00f),
-        outerShadowBlur = 0.dp,
-        outerShadowOffsetX = 0.dp,
-        outerShadowOffsetY = 0.dp,
-        innerHighlightColor = Color.White.copy(alpha = 0.35f),
-        innerHighlightBlur = 5.dp,
-        innerHighlightOffsetX = (-2).dp,
-        innerHighlightOffsetY = (-2).dp,
-        innerShadowColor = Color.Black.copy(alpha = 0.35f),
-        innerShadowBlur = 5.dp,
-        innerShadowOffsetX = 2.dp,
-        innerShadowOffsetY = 2.dp,
-      )
-    } else {
-      Modifier
-    }
-  }
-
   Surface(
     modifier =
       modifier
-        .then(glassModifier)
         .clip(CircleShape)
         .combinedClickable(
           onClick = {
@@ -126,7 +97,7 @@ fun ControlsButton(
     tonalElevation = 0.dp,
     shadowElevation = 0.dp,
     border =
-      if (enableGlass || hideBackground) {
+      if (hideBackground) {
         null
       } else {
         BorderStroke(

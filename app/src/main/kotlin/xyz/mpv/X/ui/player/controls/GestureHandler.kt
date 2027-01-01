@@ -69,7 +69,6 @@ import xyz.mpv.X.preferences.GesturePreferences
 import xyz.mpv.X.preferences.PlayerPreferences
 import xyz.mpv.X.preferences.SubtitlesPreferences
 import xyz.mpv.X.preferences.preference.collectAsState
-import xyz.mpv.X.ui.player.controls.components.glassSurface
 import xyz.mpv.X.presentation.components.LeftSideOvalShape
 import xyz.mpv.X.presentation.components.RightSideOvalShape
 import xyz.mpv.X.ui.player.Panels
@@ -1134,13 +1133,11 @@ fun DoubleTapToSeekOvals(
 ) {
   val gesturePreferences = koinInject<GesturePreferences>()
   val playerPreferences = koinInject<PlayerPreferences>()
-  val appearancePreferences = koinInject<AppearancePreferences>()
   
   val doubleTapSeekAreaWidth by gesturePreferences.doubleTapSeekAreaWidth.collectAsState()
   val seekAreaFraction = doubleTapSeekAreaWidth / 100f
   
   val showCircularDoubleTapSeek by playerPreferences.showCircularDoubleTapSeek.collectAsState()
-  val enableGlass by appearancePreferences.enableGlassPlayerControls.collectAsState()
 
   // Track the last direction/amount so we know where to slide/hide and show correct text even when amount becomes 0
   var lastIsRight by remember { mutableStateOf(true) }
@@ -1197,29 +1194,6 @@ fun DoubleTapToSeekOvals(
 
     val circleShape = RoundedCornerShape(36.dp)
 
-    val glassModifier = if (enableGlass) {
-      Modifier.glassSurface(
-        shape = circleShape,
-        backgroundColor = Color.White.copy(alpha = 0.05f),
-        borderColor = Color.White.copy(alpha = 0.15f),
-        borderWidth = 1.dp,
-        outerShadowColor = Color.Black.copy(alpha = 0.00f),
-        outerShadowBlur = 0.dp,
-        outerShadowOffsetX = 0.dp,
-        outerShadowOffsetY = 0.dp,
-        innerHighlightColor = Color.White.copy(alpha = 0.35f),
-        innerHighlightBlur = 5.dp,
-        innerHighlightOffsetX = (-2).dp,
-        innerHighlightOffsetY = (-2).dp,
-        innerShadowColor = Color.Black.copy(alpha = 0.35f),
-        innerShadowBlur = 5.dp,
-        innerShadowOffsetX = 2.dp,
-        innerShadowOffsetY = 2.dp
-      )
-    } else {
-      Modifier.background(Color.Black.copy(alpha = 0.55f), shape = circleShape)
-    }
-
     if (amount != 0 || overlayAlpha > 0.01f) {
       Box(
         modifier = modifier.fillMaxSize(),
@@ -1246,7 +1220,7 @@ fun DoubleTapToSeekOvals(
               modifier = Modifier
                 .size(72.dp)
                 .clip(circleShape)
-                .then(glassModifier),
+                .background(Color.Black.copy(alpha = 0.55f), shape = circleShape),
               contentAlignment = Alignment.Center
             ) {
               CombiningChevronsAnimation(

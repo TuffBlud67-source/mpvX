@@ -121,20 +121,6 @@ object SearchablePreferences {
                 screen = PlayerControlsPreferencesScreen,
             ))
             add(SearchablePreference(
-                titleRes = R.string.pref_appearance_enable_glass_player_controls_title,
-                summaryRes = R.string.pref_appearance_enable_glass_player_controls_summary,
-                keywords = listOf("glass", "glassmorphism", "buttons", "shadow", "inner shadow", "highlight", "player", "appearance"),
-                category = "Appearance",
-                screen = PlayerControlsPreferencesScreen,
-            ))
-            add(SearchablePreference(
-                titleRes = R.string.pref_appearance_enable_glass_seekbar_title,
-                summaryRes = R.string.pref_appearance_enable_glass_seekbar_summary,
-                keywords = listOf("glass", "glassmorphism", "seekbar", "progress", "slider", "player", "appearance"),
-                category = "Appearance",
-                screen = PlayerControlsPreferencesScreen,
-            ))
-            add(SearchablePreference(
                 titleRes = R.string.pref_player_show_seekbar_chapters_title,
                 summaryRes = R.string.pref_player_show_seekbar_chapters_summary,
                 keywords = listOf("chapters", "seekbar", "markers", "gaps", "progress", "player"),

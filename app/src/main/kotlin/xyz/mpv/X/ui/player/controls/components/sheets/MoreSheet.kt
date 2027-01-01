@@ -633,8 +633,6 @@ fun AestheticsTab() {
   val whiteSeekBar by playerPreferences.whiteSeekBar.collectAsState()
   val enableBounceAnimation by appearancePreferences.enableBounceAnimation.collectAsState()
   val hideBackground by appearancePreferences.hidePlayerButtonsBackground.collectAsState()
-  val enableGlass by appearancePreferences.enableGlassPlayerControls.collectAsState()
-  val enableGlassSeekbar by appearancePreferences.enableGlassSeekbarBackground.collectAsState()
   val matchPlayerControlsToTheme by appearancePreferences.matchPlayerControlsToTheme.collectAsState()
   val playerAlwaysDarkMode by appearancePreferences.playerAlwaysDarkMode.collectAsState()
 
@@ -656,21 +654,6 @@ fun AestheticsTab() {
       description = stringResource(R.string.pref_appearance_hide_player_buttons_background_summary),
       checked = hideBackground,
       onCheckedChange = { appearancePreferences.hidePlayerButtonsBackground.set(it) }
-    )
-
-    InteractionSwitch(
-      label = stringResource(R.string.pref_appearance_enable_glass_player_controls_title),
-      description = stringResource(R.string.pref_appearance_enable_glass_player_controls_summary),
-      checked = enableGlass,
-      onCheckedChange = { appearancePreferences.enableGlassPlayerControls.set(it) }
-    )
-
-    InteractionSwitch(
-      label = stringResource(R.string.pref_appearance_enable_glass_seekbar_title),
-      description = stringResource(R.string.pref_appearance_enable_glass_seekbar_summary),
-      checked = enableGlassSeekbar,
-      onCheckedChange = { appearancePreferences.enableGlassSeekbarBackground.set(it) },
-      enabled = enableGlass
     )
 
     InteractionSwitch(

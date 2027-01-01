@@ -58,7 +58,6 @@ class BrowserPreferences(
 
   // Shorts playback preferences
   val autoSwipeShorts = preferenceStore.getBoolean("shorts_auto_swipe", false)
-  val enableGlassShortsControls = preferenceStore.getBoolean("enable_glass_shorts_controls", false)
   val showShortsBackButton = preferenceStore.getBoolean("show_shorts_back_button", true)
   val includeShortHorizontalVideos = preferenceStore.getBoolean("shorts_include_horizontal", false)
   val maxHorizontalVideoDurationMinutes = preferenceStore.getInt("shorts_max_horizontal_minutes", 1)

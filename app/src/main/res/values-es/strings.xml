@@ -640,10 +640,6 @@ Next: NEXT</string>
     <string name="copy_video_path">Copiar ruta del archivo de video</string>
     <string name="copy_folder_path">Copiar ruta de la carpeta</string>
     <string name="copied_to_clipboard">Copiado al portapapeles</string>
-    <string name="pref_appearance_enable_glass_player_controls_title">Efecto cristal en controles</string>
-    <string name="pref_appearance_enable_glass_player_controls_summary">Activa el efecto cristal en los botones de control del reproductor</string>
-    <string name="pref_appearance_enable_glass_seekbar_title">Fondo de barra de progreso con efecto cristal</string>
-    <string name="pref_appearance_enable_glass_seekbar_summary">Usa un estilo translúcido con efecto de vidrio en la pista de la barra de progreso del video</string>
     <string name="pref_player_gestures_pan_and_zoom">Desplazamiento y Zoom</string>
     <string name="pref_player_gestures_pan_and_zoom_summary">Permitir desplazar (arrastrar) el video al mismo tiempo que se cambia el zoom</string>
     <string name="pref_player_show_circular_double_tap_seek_title">Mostrar búsqueda circular con doble toque</string>
