@@ -48,7 +48,7 @@ Most mobile players either sacrifice decoding power for a pretty interface, or b
 
 > **Sharp rendering. Zero clutter. Built for long viewing sessions.**
 >
-> **Current focus:** Stability improvements, bug fixes, and performance optimizations for smooth, reliable everyday playback.
+> **Current focus:** Stability improvements, bug fixes, and performance optimizations for smooth, reliable everyday playback — rather than adding new options.
 
 ---
 
