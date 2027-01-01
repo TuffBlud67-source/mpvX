@@ -61,23 +61,15 @@ Most mobile players either sacrifice decoding power for a pretty interface, or b
 <br />
 
 <div align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/player.png" width="46%" alt="mpvX playback view" />
-  &nbsp;&nbsp;
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/pip.png" width="46%" alt="mpvX picture-in-picture" />
-  <br />
-  <sub><b>Full playback view</b> &nbsp;·&nbsp; <b>Picture-in-Picture</b></sub>
-</div>
-
-<br />
-
-<div align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/folderscreen.png" width="27%" alt="mpvX folder browser" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/folderscreen.png" width="22%" alt="mpvX folder browser" />
   &nbsp;
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/videoscreen.png" width="27%" alt="mpvX video list" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/videoscreen.png" width="22%" alt="mpvX video list" />
   &nbsp;
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/about.png" width="34%" alt="mpvX about screen" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/pip.png" width="22%" alt="mpvX picture-in-picture" />
+  &nbsp;
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/about.png" width="28%" alt="mpvX about screen" />
   <br />
-  <sub><b>Folders</b> &nbsp;·&nbsp; <b>Video Library</b> &nbsp;·&nbsp; <b>About &amp; Device Info</b></sub>
+  <sub><b>Folders</b> &nbsp;·&nbsp; <b>Video Library</b> &nbsp;·&nbsp; <b>Picture-in-Picture</b> &nbsp;·&nbsp; <b>About &amp; Device Info</b></sub>
 </div>
 
 <br />
