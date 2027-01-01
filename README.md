@@ -33,8 +33,6 @@
   &nbsp;·&nbsp;
   <a href="#-download">Download</a>
   &nbsp;·&nbsp;
-  <a href="#-tech-stack">Tech Stack</a>
-  &nbsp;·&nbsp;
   <a href="#-build-from-source">Build</a>
   &nbsp;·&nbsp;
   <a href="#-license">License</a>
@@ -191,21 +189,6 @@ Most mobile players either sacrifice decoding power for a pretty interface, or b
 | `x86_64` | 64-bit emulators, Chromebooks & x86 tablets |
 | `x86` | 32-bit emulators |
 | `universal` | Single APK containing all ABIs *(larger download)* |
-
----
-
-## 🧩 Tech Stack
-
-| Layer | Technology |
-|:---|:---|
-| **Language** | Kotlin `2.3.10` |
-| **UI & Navigation** | Jetpack Compose (`2026.02.01`), Material 3, Navigation 3 (`1.0.1`) |
-| **Playback Engine** | `libmpv` (`mpvRex-libmpv:v0.1.2`) |
-| **Persistence** | Room `2.8.4` + KSP |
-| **Dependency Injection** | Koin `4.1.1` |
-| **Networking** | OkHttp `5.3.2`, SMBJ `0.14.0`, Commons Net `3.12.0`, Sardine Android `0.8`, NanoHTTPD `2.3.1` |
-| **Build System** | Gradle Kotlin DSL, Android Gradle Plugin `9.0.1`, Target SDK `36`, Min SDK `26` |
-| **Package ID** | `xyz.mpv.X` |
 
 ---
 
