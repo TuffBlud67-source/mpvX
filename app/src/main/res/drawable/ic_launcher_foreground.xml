@@ -1,23 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="512"
-    android:viewportHeight="512">
-
+    android:viewportWidth="288"
+    android:viewportHeight="288">
+    <!-- Adaptive safe-zone scaled Play-X mark (centered at 144, 144) -->
     <group
-        android:scaleX="0.55"
-        android:scaleY="0.55"
-        android:translateX="120.12"
-        android:translateY="95.12">
+        android:pivotX="144"
+        android:pivotY="144"
+        android:scaleX="1.14"
+        android:scaleY="1.14">
+        <!-- Crisp white rounded play outline -->
         <path
-            android:fillColor="#F4C542"
-            android:pathData="M215,135 L245,55 L275,127 L355,95 L365,175 L450,170 L385,235 L215,135 Z" />
-        <path
-            android:strokeColor="#ffffff"
-            android:strokeWidth="50"
-            android:strokeLineJoin="round"
+            android:pathData="M 100 92 C 100 84 105.5 80 112.5 84 L 201 135 C 208 139 208 149 201 153 L 112.5 204 C 105.5 208 100 204 100 196 Z"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="17.5"
             android:strokeLineCap="round"
-            android:pathData="M150,165 Q150,145,170,155 L385,280 Q410,295,385,310 L175,430 Q150,445,150,415 Z" />
+            android:strokeLineJoin="round" />
+        <!-- Signature mpvX 'X' accent with cyan -> teal -> indigo gradient -->
+        <path
+            android:pathData="M 123 128 L 155 160 M 155 128 L 123 160"
+            android:strokeWidth="8.8"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round">
+            <aapt:attr name="android:strokeColor">
+                <gradient
+                    android:startX="123"
+                    android:startY="128"
+                    android:endX="155"
+                    android:endY="160"
+                    android:type="linear">
+                    <item android:offset="0" android:color="#FF38BDF8" />
+                    <item android:offset="0.5" android:color="#FF2DD4BF" />
+                    <item android:offset="1" android:color="#FF818CF8" />
+                </gradient>
+            </aapt:attr>
+        </path>
     </group>
 </vector>
