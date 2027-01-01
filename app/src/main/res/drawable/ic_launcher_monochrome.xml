@@ -7,8 +7,9 @@
     <group
         android:pivotX="144"
         android:pivotY="144"
-        android:scaleX="1.14"
-        android:scaleY="1.14">
+        android:scaleX="0.72"
+        android:scaleY="0.72"
+        android:translateX="-2">
         <path
             android:pathData="M 100 92 C 100 84 105.5 80 112.5 84 L 201 135 C 208 139 208 149 201 153 L 112.5 204 C 105.5 208 100 204 100 196 Z"
             android:strokeColor="#FFFFFF"
@@ -18,7 +19,7 @@
         <path
             android:pathData="M 123 128 L 155 160 M 155 128 L 123 160"
             android:strokeColor="#FFFFFF"
-            android:strokeWidth="8.8"
+            android:strokeWidth="9.5"
             android:strokeLineCap="round"
             android:strokeLineJoin="round" />
     </group>
