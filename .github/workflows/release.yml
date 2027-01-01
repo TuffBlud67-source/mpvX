@@ -69,10 +69,13 @@ jobs:
             exit 1
           fi
 
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
+          APKSIGNER="$BUILD_TOOLS/apksigner"
+
           find "$RELEASE_DIR" -name "app-*-release-unsigned.apk" -type f | while read -r apk; do
             signed_apk="${apk/-unsigned/}"
 
-            "$ANDROID_HOME/build-tools/34.0.0/apksigner" sign \
+            "$APKSIGNER" sign \
               --ks "$KEYSTORE" \
               --ks-key-alias "$KEY_ALIAS" \
               --ks-pass "pass:$KEYSTORE_PASSWORD" \
@@ -80,7 +83,7 @@ jobs:
               --out "$signed_apk" \
               "$apk"
 
-            "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify "$signed_apk"
+            "$APKSIGNER" verify "$signed_apk"
             rm "$apk"
           done
 
@@ -128,7 +131,7 @@ jobs:
             mpvX-armeabi-v7a-${{ env.VERSION_TAG }}.apk
             mpvX-x86-${{ env.VERSION_TAG }}.apk
             mpvX-x86_64-${{ env.VERSION_TAG }}.apk
-          draft: true
+          draft: false
           prerelease: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
