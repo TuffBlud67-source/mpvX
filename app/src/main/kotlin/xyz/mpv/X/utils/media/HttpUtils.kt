@@ -109,10 +109,40 @@ object HttpUtils {
     return uri.host ?: "Network Stream"
   }
 
+  private val directMediaExtensions = setOf(
+    "mp4", "mkv", "avi", "mov", "wmv", "flv", "webm", "m4v", "3gp", "3g2",
+    "mpg", "mpeg", "m2v", "ogv", "ts", "mts", "m2ts", "vob", "divx", "xvid",
+    "f4v", "rm", "rmvb", "asf", "mp3", "flac", "wav", "m4a", "ogg", "opus",
+    "wma", "aac", "aiff", "alac", "mka", "oga",
+  )
+
   fun isNetworkStream(uri: Uri?): Boolean {
     if (uri == null) return false
-    val scheme = uri.scheme?.lowercase()
+    val scheme = uri.scheme?.lowercase(java.util.Locale.ROOT)
     return scheme in listOf("http", "https", "rtmp", "rtmps", "rtsp", "rtsps", "mms", "mmsh", "ftp", "ftps")
+  }
+
+  fun isDirectMediaUrl(uri: Uri?): Boolean {
+    if (uri == null || !isNetworkStream(uri)) return false
+
+    val scheme = uri.scheme?.lowercase(java.util.Locale.ROOT)
+    if (scheme in listOf("rtmp", "rtmps", "rtsp", "rtsps", "mms", "mmsh", "ftp", "ftps")) {
+      return true
+    }
+
+    val host = uri.host?.lowercase(java.util.Locale.ROOT).orEmpty()
+    if (host.endsWith(".googlevideo.com") || host == "googlevideo.com") {
+      return true
+    }
+
+    val rawSegment = uri.lastPathSegment?.substringAfterLast('/').orEmpty()
+    val decodedSegment = runCatching { URLDecoder.decode(rawSegment, "UTF-8") }.getOrDefault(rawSegment)
+    val extension = decodedSegment
+      .substringBefore('?')
+      .substringBefore('#')
+      .substringAfterLast('.', "")
+      .lowercase(java.util.Locale.ROOT)
+    return extension.isNotEmpty() && extension in directMediaExtensions
   }
 
   /**

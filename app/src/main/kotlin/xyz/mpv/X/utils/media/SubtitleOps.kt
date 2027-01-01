@@ -14,6 +14,8 @@ import kotlinx.coroutines.withContext
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 import java.util.Locale
 
 /**
@@ -22,12 +24,21 @@ import java.util.Locale
  */
 object SubtitleOps : KoinComponent {
   private const val TAG = "SubtitleOps"
+  private const val HTTP_PROBE_TIMEOUT_MS = 2000
   private val networkRepository: NetworkRepository get() = get()
   private val subtitlesPreferences: SubtitlesPreferences get() = get()
 
   internal fun shouldSkipNetworkSubtitleAutoload(videoFilePath: String, videoFileName: String): Boolean {
     val p = videoFilePath.lowercase(Locale.ROOT)
     val n = videoFileName.lowercase(Locale.ROOT)
+
+    if (p.startsWith("http://") || p.startsWith("https://")) {
+      val parsedUri = android.net.Uri.parse(videoFilePath)
+      val hasQuery = !parsedUri?.query.isNullOrEmpty() || videoFilePath.contains('?')
+      if (hasQuery || !HttpUtils.isDirectMediaUrl(parsedUri)) {
+        return true
+      }
+    }
 
     val looksLikePlaylist =
       p.endsWith(".m3u") || p.endsWith(".m3u8") ||
@@ -37,6 +48,26 @@ object SubtitleOps : KoinComponent {
     val genericName = n.isBlank() || n == "network stream"
 
     return looksLikePlaylist || genericName
+  }
+
+  internal fun httpSubtitleExists(subtitleUrl: String): Boolean {
+    var connection: HttpURLConnection? = null
+    return try {
+      connection = (URL(subtitleUrl).openConnection() as HttpURLConnection).apply {
+        requestMethod = "HEAD"
+        connectTimeout = HTTP_PROBE_TIMEOUT_MS
+        readTimeout = HTTP_PROBE_TIMEOUT_MS
+        instanceFollowRedirects = true
+      }
+      val code = connection.responseCode
+      if (code !in 200..299) return false
+      val contentType = connection.contentType?.lowercase(Locale.ROOT).orEmpty()
+      !contentType.startsWith("text/html")
+    } catch (_: Exception) {
+      false
+    } finally {
+      connection?.disconnect()
+    }
   }
 
   suspend fun autoloadSubtitles(
@@ -277,17 +308,24 @@ object SubtitleOps : KoinComponent {
     // Common subtitle extensions to try
     val subtitleExtensions = listOf("srt", "ass", "ssa", "vtt", "sub")
 
+    val isHttp =
+      videoFilePath.startsWith("http://", ignoreCase = true) ||
+        videoFilePath.startsWith("https://", ignoreCase = true)
+
     // Keep mpv calls off the main thread for network URLs to avoid ANRs.
     // Try each subtitle extension
-    for ((index, ext) in subtitleExtensions.withIndex()) {
+    var loadedCount = 0
+    for (ext in subtitleExtensions) {
       if (!currentCoroutineContext().isActive) return
       val subtitleUrl = "$baseUrl$baseName.$ext"
       try {
-        // Try to add the subtitle - MPV will handle if it doesn't exist
-        // Use "auto" flag so MPV doesn't select it if it's not found
-        // Only use "select" for the first one (.srt) unless disabled by default
+        // For HTTP(S), verify the sidecar subtitle exists before handing it to libmpv.
+        if (isHttp && !httpSubtitleExists(subtitleUrl)) {
+          continue
+        }
+        if (!currentCoroutineContext().isActive) return
         val disableByDefault = subtitlesPreferences.disableSubtitlesByDefault.get()
-        val flag = if (index == 0 && !disableByDefault) "select" else "auto"
+        val flag = if (loadedCount == 0 && !disableByDefault) "select" else "auto"
         val executed = MPVLifecycleLock.withNativeAccess {
           subAdd(subtitleUrl, flag, "$baseName.$ext")
           true
@@ -296,6 +334,7 @@ object SubtitleOps : KoinComponent {
           Log.d(TAG, "Stopping network subtitle autoload; native MPV unavailable")
           return
         }
+        loadedCount++
         Log.d(TAG, "Attempting to load network subtitle: $subtitleUrl (flag=$flag)")
       } catch (e: CancellationException) {
         throw e
