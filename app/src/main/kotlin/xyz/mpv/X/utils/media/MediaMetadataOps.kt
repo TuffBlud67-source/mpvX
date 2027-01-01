@@ -1,0 +1,66 @@
+package xyz.mpv.X.utils.media
+
+import android.content.Context
+import android.util.Log
+import xyz.mpv.X.database.repository.HybridMediaIndexRepository
+import xyz.mpv.X.domain.media.model.VideoFolder
+import xyz.mpv.X.domain.playbackstate.repository.PlaybackStateRepository
+import xyz.mpv.X.preferences.AppearancePreferences
+import xyz.mpv.X.preferences.BrowserPreferences
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.koin.core.context.GlobalContext
+
+/**
+ * Operations for mapping media files to high-level domain models like [VideoFolder].
+ */
+object MediaMetadataOps {
+    private const val TAG = "MediaMetadataOps"
+
+    suspend fun getAllMediaFolders(context: Context): List<VideoFolder> =
+        withContext(Dispatchers.IO) {
+            try {
+                val koin = GlobalContext.get()
+                val browserPreferences = koin.get<BrowserPreferences>()
+                val appearancePreferences = koin.get<AppearancePreferences>()
+                val playbackStateRepository = koin.get<PlaybackStateRepository>()
+
+                val isAudioEnabled = browserPreferences.showAudioFiles.get()
+                val playbackStates = playbackStateRepository.getAllPlaybackStates()
+                val thresholdDays = appearancePreferences.unplayedOldVideoDays.get()
+
+                val foldersPreferences = koin.get<xyz.mpv.X.preferences.FoldersPreferences>()
+                val blacklistedFolders = foldersPreferences.blacklistedFolders.get()
+
+                val hybridIndex = koin.get<HybridMediaIndexRepository>()
+                hybridIndex.ensureFreshIfEmpty()
+                val folders = hybridIndex.getFlatFolders(
+                    playbackStates = playbackStates,
+                    thresholdDays = thresholdDays,
+                    watchedThreshold = browserPreferences.watchedThreshold.get(),
+                )
+
+                folders
+                    .filter { folder ->
+                        (isAudioEnabled || folder.videoCount > 0) && folder.path !in blacklistedFolders
+                    }
+                    .map { folder ->
+                        VideoFolder(
+                            bucketId = folder.id,
+                            name = folder.name,
+                            path = folder.path,
+                            videoCount = folder.videoCount,
+                            audioCount = folder.audioCount,
+                            totalSize = folder.totalSize,
+                            totalDuration = folder.totalDuration,
+                            lastModified = folder.lastModified,
+                            newCount = folder.newCount,
+                            unwatchedVideoCount = folder.unwatchedVideoCount,
+                        )
+                    }
+            } catch (e: Exception) {
+                Log.e(TAG, "Error mapping media folders", e)
+                emptyList()
+            }
+        }
+}
