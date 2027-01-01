@@ -38,11 +38,31 @@
     body {
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-    html { scroll-behavior: smooth; }
+    :root {
+      --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 4.5rem;
+    }
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2.5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 65%, #38bdf8));
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 60;
+      pointer-events: none;
+      will-change: transform;
+    }
     .tab-active {
       background-color: var(--primary);
       color: var(--primary-foreground);
       border-color: var(--primary);
+      box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--primary) 55%, transparent);
     }
     .subtle-grid {
       background-image:
@@ -51,22 +71,129 @@
       background-size: 40px 40px;
     }
     .hero-glow {
-      background: radial-gradient(600px circle at 50% 0%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 70%);
+      background:
+        radial-gradient(650px circle at 50% -10%, color-mix(in srgb, var(--primary) 22%, transparent), transparent 68%),
+        radial-gradient(420px circle at 82% 20%, color-mix(in srgb, #38bdf8 10%, transparent), transparent 70%);
+    }
+    /* Smooth card lift & glow */
+    .shot-card,
+    #features article,
+    .note-card,
+    .spec-card {
+      transition: transform 0.32s var(--ease-out-expo),
+                  border-color 0.25s ease,
+                  box-shadow 0.32s var(--ease-out-expo);
+      will-change: transform;
+    }
+    .shot-card:hover,
+    #features article:hover,
+    .note-card:hover,
+    .spec-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+      box-shadow: 0 14px 32px -18px color-mix(in srgb, var(--primary) 45%, #000000);
+    }
+    .shot-card:active {
+      transform: translateY(-1px) scale(0.992);
     }
     .shot-card img {
-      transition: transform 0.25s ease;
+      transition: transform 0.45s var(--ease-out-expo);
     }
     .shot-card:hover img {
-      transform: scale(1.025);
+      transform: scale(1.03);
     }
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Nav active state */
+    nav a {
+      position: relative;
+      padding-bottom: 2px;
+      transition: color 0.2s ease;
+    }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      border-radius: 9999px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.25s var(--ease-out-expo);
+    }
+    nav a.nav-active {
+      color: var(--foreground);
+      font-weight: 600;
+    }
+    nav a.nav-active::after {
+      transform: scaleX(1);
+    }
+    /* Panel / tab swap animation */
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .panel-in { animation: panelIn 0.28s var(--ease-out-expo) both; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.985); }
+      from { opacity: 0; transform: scale(0.96); }
       to { opacity: 1; transform: scale(1); }
     }
-    .fade-in { animation: fadeIn 0.2s ease-out; }
+    .fade-in { animation: fadeIn 0.24s var(--ease-out-expo) both; }
+    /* Rock-solid fullscreen lightbox */
+    @keyframes lbBackdropIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background-color: rgba(0, 0, 0, 0.88);
+    }
+    #lightbox.lb-open {
+      display: flex !important;
+      animation: lbBackdropIn 0.2s ease-out both;
+    }
+    #lightbox.lb-closed {
+      display: none !important;
+    }
+    #lb-img {
+      transition: opacity 0.18s ease, transform 0.24s var(--ease-out-expo);
+    }
+    #lb-img.switching {
+      opacity: 0.25;
+      transform: scale(0.98);
+    }
+    /* Back to top button */
+    #back-to-top {
+      transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo), border-color 0.2s ease;
+    }
+    #back-to-top.hidden-btn {
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .shot-card, #features article, .note-card, .spec-card, .shot-card img { transition: none !important; }
+      .panel-in, .fade-in { animation: none !important; }
+    }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="scroll-progress" aria-hidden="true"></div>
   <!-- Sticky Header -->
   <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
@@ -167,19 +294,19 @@
 
         <!-- Quick Specs Strip -->
         <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-4xl mx-auto">
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-center">
+          <div class="spec-card rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-center">
             <div class="text-base sm:text-lg font-bold font-mono">libmpv</div>
             <div class="text-xs text-[var(--muted-foreground)] mt-0.5">HW+ &amp; SW Decoding</div>
           </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-center">
+          <div class="spec-card rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-center">
             <div class="text-base sm:text-lg font-bold font-mono">128 MB</div>
             <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Bounded LRU Cache</div>
           </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-center">
+          <div class="spec-card rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-center">
             <div class="text-base sm:text-lg font-bold font-mono">3 Proto</div>
             <div class="text-xs text-[var(--muted-foreground)] mt-0.5">SMB · FTP · WebDAV</div>
           </div>
-          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-center">
+          <div class="spec-card rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-center">
             <div class="text-base sm:text-lg font-bold font-mono">5 ABIs</div>
             <div class="text-xs text-[var(--muted-foreground)] mt-0.5">Signed APK Builds</div>
           </div>
@@ -407,8 +534,13 @@
     </div>
   </footer>
 
+  <button type="button" id="back-to-top" aria-label="Back to top"
+          class="hidden-btn fixed bottom-5 right-5 z-40 w-10 h-10 rounded-full border border-[var(--border)] bg-[var(--card)]/90 backdrop-blur text-[var(--foreground)] shadow-sm hover:border-[var(--primary)] cursor-pointer flex items-center justify-center text-sm font-bold">
+    ↑
+  </button>
+
   <!-- Fullscreen Lightbox -->
-  <div id="lightbox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <div id="lightbox" class="lb-closed items-center justify-center backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
     <button type="button" id="lb-close" aria-label="Close"
             class="absolute top-4 right-4 px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-semibold hover:border-[var(--primary)] cursor-pointer">
       Close (Esc)
@@ -469,7 +601,7 @@
       const container = document.getElementById('landscape-gallery');
       const indices = mode === 'grid' ? [5, 6, 7, 8] : [Number(mode)];
       const gridClass = mode === 'grid' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 max-w-4xl mx-auto';
-      container.innerHTML = `<div class="grid ${gridClass} gap-4">` + indices.map(i => {
+      container.innerHTML = `<div class="grid ${gridClass} gap-4 panel-in">` + indices.map(i => {
         const s = allShots[i];
         return `
           <button type="button" data-open-shot="${i}"
@@ -495,19 +627,50 @@
     const lbDesc = document.getElementById('lb-desc');
 
     function openLightbox(idx) {
-      currentShot = (idx + allShots.length) % allShots.length;
+      if (!allShots.length) return;
+      const nextIdx = (idx + allShots.length) % allShots.length;
+      const isAlreadyOpen = lb.classList.contains('lb-open');
+      currentShot = nextIdx;
       const s = allShots[currentShot];
-      lbImg.src = s.src;
-      lbImg.alt = s.title;
-      lbTitle.textContent = `${s.title} (${currentShot + 1} / ${allShots.length})`;
-      lbDesc.textContent = s.desc;
-      lb.classList.remove('hidden');
-      lb.classList.add('flex');
+      const applyShot = () => {
+        lbImg.src = s.src;
+        lbImg.alt = s.title;
+        lbTitle.textContent = `${s.title} (${currentShot + 1} / ${allShots.length})`;
+        lbDesc.textContent = s.desc;
+        lbImg.classList.remove('switching');
+      };
+      if (isAlreadyOpen) {
+        lbImg.classList.add('switching');
+        setTimeout(applyShot, 90);
+      } else {
+        applyShot();
+        lb.classList.remove('hidden', 'lb-closed');
+        lb.classList.add('flex', 'lb-open');
+      }
     }
     function closeLightbox() {
-      lb.classList.add('hidden');
-      lb.classList.remove('flex');
+      lb.classList.remove('lb-open', 'flex');
+      lb.classList.add('lb-closed', 'hidden');
     }
+    // Event delegation so dynamically rendered gallery cards always open reliably
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-open-shot]');
+      if (trigger) {
+        e.preventDefault();
+        openLightbox(Number(trigger.dataset.openShot));
+      }
+    });
+    // Mobile touch swipe inside lightbox
+    let touchStartX = 0;
+    lb.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    lb.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(dx) > 48) {
+        openLightbox(dx < 0 ? currentShot + 1 : currentShot - 1);
+      }
+    }, { passive: true });
     function bindLightboxTriggers() {
       document.querySelectorAll('[data-open-shot]').forEach(el => {
         el.onclick = () => openLightbox(Number(el.dataset.openShot));
@@ -518,7 +681,7 @@
     document.getElementById('lb-next').onclick = () => openLightbox(currentShot + 1);
     lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
     window.addEventListener('keydown', (e) => {
-      if (lb.classList.contains('hidden')) return;
+      if (!lb.classList.contains('lb-open')) return;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowLeft') openLightbox(currentShot - 1);
       if (e.key === 'ArrowRight') openLightbox(currentShot + 1);
@@ -529,7 +692,7 @@
       const container = document.getElementById('notes-list');
       const items = filter === 'all' ? releaseNotes : releaseNotes.filter(n => n.category === filter);
       container.innerHTML = items.map(n => `
-        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
+        <div class="note-card panel-in rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-1.5">
           <div class="flex items-center justify-between gap-2">
             <h3 class="font-semibold text-sm">${n.title}</h3>
             <span class="text-xs px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">${n.badge}</span>
@@ -601,6 +764,71 @@
     bindLightboxTriggers();
     renderNotes('all');
     renderChecksums();
+
+    // Smooth scroll progress bar & back-to-top visibility
+    const progressBar = document.getElementById('scroll-progress');
+    const backToTop = document.getElementById('back-to-top');
+    let ticking = false;
+    function updateScrollUI() {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      progressBar.style.transform = `scaleX(${ratio})`;
+      if (window.scrollY > 420) {
+        backToTop.classList.remove('hidden-btn');
+      } else {
+        backToTop.classList.add('hidden-btn');
+      }
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateScrollUI);
+        ticking = true;
+      }
+    }, { passive: true });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    updateScrollUI();
+
+    // Smooth staggered scroll-reveal animations
+    const revealTargets = document.querySelectorAll(
+      '#screenshots .shot-card, #features article, #download .rounded-xl, .spec-card'
+    );
+    revealTargets.forEach((el, idx) => {
+      el.classList.add('reveal');
+      el.style.transitionDelay = `${(idx % 4) * 55}ms`;
+    });
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -24px 0px' });
+      revealTargets.forEach(el => revealObserver.observe(el));
+    } else {
+      revealTargets.forEach(el => el.classList.add('is-visible'));
+    }
+
+    // Active header nav link highlighting
+    const navLinks = Array.from(document.querySelectorAll('header nav a[href^="#"]'));
+    const navSections = navLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+    if ('IntersectionObserver' in window && navSections.length) {
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = `#${entry.target.id}`;
+            navLinks.forEach(a => a.classList.toggle('nav-active', a.getAttribute('href') === id));
+          }
+        });
+      }, { rootMargin: '-35% 0px -55% 0px' });
+      navSections.forEach(sec => navObserver.observe(sec));
+    }
   </script>
 </body>
 </html>
