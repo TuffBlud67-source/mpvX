@@ -53,9 +53,9 @@ Most mobile players either sacrifice decoding power for a pretty interface, or b
 ## ◈ Showcase
 
 <div align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/glassplayer.png" width="94%" alt="mpvX glass player controls" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/player-controls.png" width="94%" alt="mpvX player controls" />
   <br />
-  <sub><b>Glass-style player overlay</b> — clean, translucent playback controls tuned for focus.</sub>
+  <sub><b>Player controls overlay</b> — clean playback controls tuned for focus.</sub>
 </div>
 
 <br />
