@@ -77,28 +77,30 @@ Most mobile players either sacrifice decoding power for a pretty interface, or b
 <br />
 
 <div align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/folderscreen.png" width="30%" alt="mpvX folder browser" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/folderscreen.png" width="27%" alt="mpvX folder browser" />
   &nbsp;
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/videoscreen.png" width="30%" alt="mpvX video list" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/videoscreen.png" width="27%" alt="mpvX video list" />
   &nbsp;
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlistwindow-grid.png" width="30%" alt="mpvX playlist grid" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/about.png" width="34%" alt="mpvX about screen" />
   <br />
-  <sub><b>Folders</b> &nbsp;·&nbsp; <b>Video Library</b> &nbsp;·&nbsp; <b>Playlist Grid</b></sub>
+  <sub><b>Folders</b> &nbsp;·&nbsp; <b>Video Library</b> &nbsp;·&nbsp; <b>About &amp; Device Info</b></sub>
 </div>
 
 <br />
 
 <details>
-<summary><strong>More screenshots (Chapters, Frame Navigation, Controls Sheet)</strong></summary>
+<summary><strong>More screenshots (Playlist Grid, Chapters, Frame Navigation, Controls Sheet)</strong></summary>
 <br />
 <div align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/chapters.png" width="30%" alt="mpvX chapters sheet" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlistwindow-grid.png" width="46%" alt="mpvX playlist grid" />
   &nbsp;
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/framenavigation.png" width="30%" alt="mpvX frame navigation" />
-  &nbsp;
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/moresheet.png" width="30%" alt="mpvX more controls sheet" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/chapters.png" width="46%" alt="mpvX chapters sheet" />
   <br />
-  <sub><b>Chapters</b> &nbsp;·&nbsp; <b>Frame Navigation</b> &nbsp;·&nbsp; <b>More Options Sheet</b></sub>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/framenavigation.png" width="46%" alt="mpvX frame navigation" />
+  &nbsp;
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/moresheet.png" width="46%" alt="mpvX more controls sheet" />
+  <br />
+  <sub><b>Playlist Grid</b> &nbsp;·&nbsp; <b>Chapters</b> &nbsp;·&nbsp; <b>Frame Navigation</b> &nbsp;·&nbsp; <b>More Options Sheet</b></sub>
 </div>
 </details>
 
