@@ -78,10 +78,10 @@ Most mobile players either sacrifice decoding power for a pretty interface, or b
 <br />
 
 <details>
-<summary><strong>More screenshots (Playlist Grid, Chapters, Frame Navigation, Controls Sheet)</strong></summary>
+<summary><strong>More screenshots (Now Playing, Chapters, Frame Navigation, Controls Sheet)</strong></summary>
 <br />
 <div align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlistwindow-grid.png" width="46%" alt="mpvX playlist grid" />
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/playlistwindow-grid.png" width="46%" alt="mpvX now playing playlist" />
   &nbsp;
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/chapters.png" width="46%" alt="mpvX chapters sheet" />
   <br />
@@ -89,7 +89,7 @@ Most mobile players either sacrifice decoding power for a pretty interface, or b
   &nbsp;
   <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/moresheet.png" width="46%" alt="mpvX more controls sheet" />
   <br />
-  <sub><b>Playlist Grid</b> &nbsp;·&nbsp; <b>Chapters</b> &nbsp;·&nbsp; <b>Frame Navigation</b> &nbsp;·&nbsp; <b>More Options Sheet</b></sub>
+  <sub><b>Now Playing</b> &nbsp;·&nbsp; <b>Chapters</b> &nbsp;·&nbsp; <b>Frame Navigation</b> &nbsp;·&nbsp; <b>More Options Sheet</b></sub>
 </div>
 </details>
 
