@@ -536,8 +536,7 @@
       { category: 'perf', badge: 'Performance', title: 'Capped folder prefetch & off-main-thread UI', detail: 'Capped folder-open thumbnail prefetch at 24 items and moved folder renaming and Recently Played loading off the main thread.' },
       { category: 'network', badge: 'Network', title: 'Validated HTTP Range seeks', detail: 'Improved streaming seeks with proper HTTP Range validation across SMB, FTP, and WebDAV, plus asynchronous cleanup and proxy stability across rotations.' },
       { category: 'network', badge: 'Network', title: 'Throttled network proxy thumbnails', detail: 'Limited concurrent extractions to 3 with ref-counted cancellation, 60s failure retry TTL, per-connection cache eviction on delete, and uppercase extension MIME normalization.' },
-      { category: 'network', badge: 'Network', title: 'SMB / FTP / WebDAV reliability', detail: 'Fixed SMB/FTP resource leaks, WebDAV root entries, credential encoding, double path decoding, and improved thread safety with ConcurrentHashMap client caches.' },
-      { category: 'perf', badge: 'UI Cleanup', title: 'Streamlined player controls', detail: 'Simplified player and Shorts controls by removing the glass overlay mode and preferences for cleaner rendering.' }
+      { category: 'network', badge: 'Network', title: 'SMB / FTP / WebDAV reliability', detail: 'Fixed SMB/FTP resource leaks, WebDAV root entries, credential encoding, double path decoding, and improved thread safety with ConcurrentHashMap client caches.' }
     ];
 
     const checksums = [
