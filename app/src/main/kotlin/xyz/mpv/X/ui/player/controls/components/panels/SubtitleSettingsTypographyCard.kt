@@ -282,7 +282,7 @@ fun resetTypography(preferences: SubtitlesPreferences) {
   val defaultFontSize = preferences.fontSize.deleteAndGet()
   MPVLib.setPropertyInt("sub-font-size", defaultFontSize)
   MPVLib.setPropertyInt("secondary-sub-font-size", defaultFontSize)
-  MPVLib.setPropertyInt("sub-outline-size", preferences.borderSize.deleteAndGet())
+  MPVLib.setPropertyInt("sub-border-size", preferences.borderSize.deleteAndGet())
   MPVLib.setPropertyInt("sub-shadow-offset", preferences.shadowOffset.deleteAndGet())
   MPVLib.setPropertyString("sub-border-style", preferences.borderStyle.deleteAndGet().value)
 }
