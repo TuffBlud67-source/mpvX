@@ -8,6 +8,7 @@ import xyz.mpv.X.domain.hdr.HdrToysManager
 import xyz.mpv.X.preferences.AdvancedPreferences
 import xyz.mpv.X.preferences.DecoderPreferences
 import xyz.mpv.X.preferences.SubtitlesPreferences
+import xyz.mpv.X.utils.media.ensureDefaultSubtitleFont
 import com.github.k1rakishou.fsaf.FileManager
 import `is`.xyz.mpv.Utils
 import java.io.File
@@ -41,6 +42,7 @@ object MpvConfigSync : KoinComponent {
     runCatching {
       Utils.copyAssets(context)
       syncFromUserMpvDirectory(context)
+      ensureDefaultSubtitleFont(context)
 
       // Configure hdr-toys conditional profile in mpv.conf if enabled
       val isEnabled = decoderPreferences.enableHdrToys.get()

@@ -56,6 +56,7 @@ import xyz.mpv.X.presentation.components.ConfirmDialog
 import xyz.mpv.X.presentation.crash.CrashActivity
 import xyz.mpv.X.ui.utils.LocalBackStack
 import xyz.mpv.X.utils.history.RecentlyPlayedOps
+import xyz.mpv.X.utils.media.ensureDefaultSubtitleFont
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
@@ -684,6 +685,7 @@ object AdvancedPreferencesScreen : Screen {
                         }
                       }
                     }
+                    ensureDefaultSubtitleFont(context)
                     withContext(Dispatchers.Main) {
                       Toast
                         .makeText(

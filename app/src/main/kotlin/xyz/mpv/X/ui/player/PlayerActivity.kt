@@ -58,6 +58,7 @@ import xyz.mpv.X.ui.theme.MpvexPlayerTheme
 import xyz.mpv.X.utils.history.RecentlyPlayedOps
 import xyz.mpv.X.utils.media.HttpUtils
 import xyz.mpv.X.utils.media.SubtitleOps
+import xyz.mpv.X.utils.media.resolveSubtitleFont
 import xyz.mpv.X.utils.media.M3UParser
 import xyz.mpv.X.utils.media.FolderPlaylistOps
 import xyz.mpv.X.utils.media.M3UParseResult
@@ -2281,8 +2282,9 @@ class PlayerActivity :
    */
   private fun applySubtitlePreferences() {
     // Typography settings
-    safeSetPropertyString("sub-font", subtitlesPreferences.font.get())
-    safeSetPropertyString("secondary-sub-font", subtitlesPreferences.font.get())
+    val resolvedFont = resolveSubtitleFont(subtitlesPreferences.font.get())
+    safeSetPropertyString("sub-font", resolvedFont)
+    safeSetPropertyString("secondary-sub-font", resolvedFont)
     MPVLib.setPropertyInt("sub-font-size", subtitlesPreferences.fontSize.get())
     MPVLib.setPropertyBoolean("sub-bold", subtitlesPreferences.bold.get())
     MPVLib.setPropertyBoolean("sub-italic", subtitlesPreferences.italic.get())

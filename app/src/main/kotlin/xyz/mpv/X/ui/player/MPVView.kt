@@ -15,6 +15,8 @@ import xyz.mpv.X.preferences.SubtitlesPreferences
 import xyz.mpv.X.domain.anime4k.Anime4KManager
 import xyz.mpv.X.ui.player.PlayerActivity.Companion.TAG
 import xyz.mpv.X.ui.player.controls.components.panels.toColorHexString
+import xyz.mpv.X.utils.media.ensureDefaultSubtitleFont
+import xyz.mpv.X.utils.media.resolveSubtitleFont
 import `is`.xyz.mpv.BaseMPVView
 import `is`.xyz.mpv.KeyMapping
 import `is`.xyz.mpv.MPVLib
@@ -345,6 +347,7 @@ class MPVView(
     MPVLib.setOptionString("sub-file-paths", "")
     MPVLib.setOptionString("subs-fallback", "no")
 
+    ensureDefaultSubtitleFont(context)
     val fontsDirPath = "${context.filesDir.path}/fonts/"
     MPVLib.setOptionString("sub-fonts-dir", fontsDirPath)
     
@@ -356,12 +359,9 @@ class MPVView(
     MPVLib.setOptionString("secondary-sub-delay", subDelay)
     MPVLib.setOptionString("secondary-sub-speed", subSpeed)
 
-    val preferredFont = subtitlesPreferences.font.get()
-    if (preferredFont.isNotBlank()) {
-      MPVLib.setOptionString("sub-font", preferredFont)
-      MPVLib.setOptionString("secondary-sub-font", preferredFont)
-    }
-    // If blank, MPV uses its default font
+    val effectiveFont = resolveSubtitleFont(subtitlesPreferences.font.get())
+    MPVLib.setOptionString("sub-font", effectiveFont)
+    MPVLib.setOptionString("secondary-sub-font", effectiveFont)
 
     if (subtitlesPreferences.overrideAssSubs.get()) {
       MPVLib.setOptionString("sub-ass-override", "force")

@@ -11,6 +11,41 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
 
+const val DEFAULT_SUBTITLE_FONT_FILE = "Roboto-VariableFont_wdth,wght.ttf"
+const val DEFAULT_SUBTITLE_FONT_ASSET_PATH = "fonts/$DEFAULT_SUBTITLE_FONT_FILE"
+const val DEFAULT_SUBTITLE_FONT_NAME = "Roboto"
+const val DEFAULT_SUBTITLE_FONT_SIZE = 46
+
+/** Returns the subtitle font family to pass to libmpv, falling back to Roboto when blank. */
+fun resolveSubtitleFont(preferredFont: String): String =
+  preferredFont.trim().ifEmpty { DEFAULT_SUBTITLE_FONT_NAME }
+
+/**
+ * Ensures the bundled default subtitle font exists in the app's internal `fonts/` directory
+ * so libmpv/libass can resolve [DEFAULT_SUBTITLE_FONT_NAME] via `sub-fonts-dir`.
+ */
+fun ensureDefaultSubtitleFont(context: Context): File? =
+  runCatching {
+    val fontsDir = File(context.filesDir, "fonts").apply { mkdirs() }
+    val target = File(fontsDir, DEFAULT_SUBTITLE_FONT_FILE)
+    if (target.exists() && target.length() > 0L) {
+      return@runCatching target
+    }
+    val tempFile = File(fontsDir, "$DEFAULT_SUBTITLE_FONT_FILE.tmp")
+    context.assets.open(DEFAULT_SUBTITLE_FONT_ASSET_PATH).use { input ->
+      tempFile.outputStream().use { output ->
+        input.copyTo(output)
+      }
+    }
+    if (!tempFile.renameTo(target)) {
+      tempFile.copyTo(target, overwrite = true)
+      tempFile.delete()
+    }
+    target
+  }.onFailure { e ->
+    Log.e("SubtitlesPreferences", "Error extracting default subtitle font", e)
+  }.getOrNull()
+
 /** Copies font files from the selected directory to the app's internal storage. */
 @SuppressLint("UseKtx")
 fun copyFontsFromDirectory(
