@@ -11,8 +11,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import xyz.mpv.X.preferences.preference.PreferenceStore
 import xyz.mpv.X.preferences.preference.getEnum
 import xyz.mpv.X.ui.player.controls.components.panels.SubtitlesBorderStyle
-import xyz.mpv.X.utils.media.DEFAULT_SUBTITLE_FONT_NAME
-import xyz.mpv.X.utils.media.DEFAULT_SUBTITLE_FONT_SIZE
 
 class SubtitlesPreferences(
   preferenceStore: PreferenceStore,
@@ -22,8 +20,8 @@ class SubtitlesPreferences(
   val autoloadMatchingSubtitles = preferenceStore.getBoolean("sub_autoload_enabled", true)
 
   val fontsFolder = preferenceStore.getString("sub_fonts_folder")
-  val font = preferenceStore.getString("sub_font", DEFAULT_SUBTITLE_FONT_NAME)
-  val fontSize = preferenceStore.getInt("sub_font_size", DEFAULT_SUBTITLE_FONT_SIZE)
+  val font = preferenceStore.getString("sub_font", "")
+  val fontSize = preferenceStore.getInt("sub_font_size", 55)
   val subScale = preferenceStore.getFloat("sub_scale", 1f)
   val borderSize = preferenceStore.getInt("sub_border_size", 3)
   val bold = preferenceStore.getBoolean("sub_bold", false)

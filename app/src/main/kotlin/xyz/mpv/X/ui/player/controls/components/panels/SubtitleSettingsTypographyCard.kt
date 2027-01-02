@@ -1,5 +1,6 @@
 package xyz.mpv.X.ui.player.controls.components.panels
 
+import android.annotation.SuppressLint
 import androidx.annotation.StringRes
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -50,9 +51,6 @@ import xyz.mpv.X.presentation.components.SliderItem
 import xyz.mpv.X.ui.player.controls.CARDS_MAX_WIDTH
 import xyz.mpv.X.ui.player.controls.panelCardsColors
 import xyz.mpv.X.ui.theme.spacing
-import xyz.mpv.X.utils.media.DEFAULT_SUBTITLE_FONT_NAME
-import xyz.mpv.X.utils.media.ensureDefaultSubtitleFont
-import xyz.mpv.X.utils.media.resolveSubtitleFont
 import com.github.k1rakishou.fsaf.FileManager
 import com.yubyf.truetypeparser.TTFFile
 import `is`.xyz.mpv.MPVLib
@@ -65,13 +63,14 @@ import me.zhanghai.compose.preference.ProvidePreferenceLocals
 import me.zhanghai.compose.preference.preferenceTheme
 import org.koin.compose.koinInject
 
+@SuppressLint("MutableCollectionMutableState")
 @Composable
 fun SubtitleSettingsTypographyCard(modifier: Modifier = Modifier) {
   val context = LocalContext.current
   val preferences = koinInject<SubtitlesPreferences>()
   val fileManager = koinInject<FileManager>()
   var isExpanded by remember { mutableStateOf(true) }
-  var fonts by remember { mutableStateOf(listOf("Default", DEFAULT_SUBTITLE_FONT_NAME)) }
+  val fonts by remember { mutableStateOf(mutableListOf<String>("Default")) }
   var fontsLoadingIndicator: (@Composable () -> Unit)? by remember {
     val indicator: (@Composable () -> Unit) = {
       CircularProgressIndicator(Modifier.size(32.dp))
@@ -79,12 +78,10 @@ fun SubtitleSettingsTypographyCard(modifier: Modifier = Modifier) {
     mutableStateOf(indicator)
   }
   LaunchedEffect(Unit) {
-    val loadedFonts = withContext(Dispatchers.IO) {
-      ensureDefaultSubtitleFont(context)
-      val discovered = mutableListOf(DEFAULT_SUBTITLE_FONT_NAME)
+    withContext(Dispatchers.IO) {
       val fontsDir = fileManager.fromPath(context.filesDir.path + "/fonts")
       if (fileManager.exists(fontsDir)) {
-        discovered.addAll(
+        fonts.addAll(
           fileManager
             .listFiles(fontsDir)
             .filter { fileManager.isFile(it) && fileManager.getName(it).lowercase().matches(".*\\.[ot]tf$".toRegex()) }
@@ -92,13 +89,11 @@ fun SubtitleSettingsTypographyCard(modifier: Modifier = Modifier) {
               runCatching {
                 TTFFile.open(fileManager.getInputStream(it) ?: return@mapNotNull null).families.values.first()
               }.getOrNull()
-            }
+            }.distinct()
         )
       }
-      listOf("Default") + discovered.distinct().filterNot { it == "Default" }
+      fontsLoadingIndicator = null
     }
-    fonts = loadedFonts
-    fontsLoadingIndicator = null
   }
 
   ExpandableCard(
@@ -204,11 +199,11 @@ fun SubtitleSettingsTypographyCard(modifier: Modifier = Modifier) {
           modifier = Modifier.size(32.dp),
         )
         ExposedTextDropDownMenu(
-          selectedValue = resolveSubtitleFont(font.orEmpty()),
+          selectedValue = font!!.ifEmpty { "Default" },
           options = fonts.toImmutableList(),
           label = stringResource(R.string.player_sheets_sub_typography_font),
           onValueChangedEvent = {
-            val actualFont = if (it == "Default") DEFAULT_SUBTITLE_FONT_NAME else it
+            val actualFont = if (it == "Default") "" else it
             preferences.font.set(actualFont)
             MPVLib.setPropertyString("sub-font", actualFont)
             MPVLib.setPropertyString("secondary-sub-font", actualFont)
@@ -221,7 +216,7 @@ fun SubtitleSettingsTypographyCard(modifier: Modifier = Modifier) {
         max = 100,
         min = 1,
         value = fontSize ?: preferences.fontSize.get(),
-        valueText = (fontSize ?: preferences.fontSize.get()).toString(),
+        valueText = fontSize.toString(),
         onChange = {
           preferences.fontSize.set(it)
           MPVLib.setPropertyInt("sub-font-size", it)
@@ -279,9 +274,7 @@ fun resetTypography(preferences: SubtitlesPreferences) {
   MPVLib.setPropertyString("sub-justify", preferences.justification.deleteAndGet().value)
   MPVLib.setPropertyString("sub-font", preferences.font.deleteAndGet())
   MPVLib.setPropertyString("secondary-sub-font", preferences.font.get())
-  val defaultFontSize = preferences.fontSize.deleteAndGet()
-  MPVLib.setPropertyInt("sub-font-size", defaultFontSize)
-  MPVLib.setPropertyInt("secondary-sub-font-size", defaultFontSize)
+  MPVLib.setPropertyInt("sub-font-size", preferences.fontSize.deleteAndGet())
   MPVLib.setPropertyInt("sub-border-size", preferences.borderSize.deleteAndGet())
   MPVLib.setPropertyInt("sub-shadow-offset", preferences.shadowOffset.deleteAndGet())
   MPVLib.setPropertyString("sub-border-style", preferences.borderStyle.deleteAndGet().value)
